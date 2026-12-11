@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>8.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Version>0.1.0</Version>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <GameManagedPath Condition="'$(GameManagedPath)' == '' And '$(PROBABLY_STOLEN_DIR)' != ''">$(PROBABLY_STOLEN_DIR)/Probably Stolen_Data/Managed</GameManagedPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameManagedPath)/Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CheckGameReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(GameManagedPath)' == '' Or !Exists('$(GameManagedPath)/Assembly-CSharp.dll')"
+           Text="Set PROBABLY_STOLEN_DIR to your Probably Stolen installation directory." />
+  </Target>
+</Project>

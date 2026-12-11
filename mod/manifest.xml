@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>probably_better</ID>
+  <Name>Probably Better</Name>
+  <Author>OutlawRGB</Author>
+  <ModVersion>0.1.0</ModVersion>
+  <Description>Work smarter. Trade better. An unofficial community mod for Probably Stolen.</Description>
+  <GameVersions>
+    <Version>1.0.1.5</Version>
+  </GameVersions>
+  <Prerequisites />
+  <Assemblies>
+    <Assembly>ProbablyBetter.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Manifest>

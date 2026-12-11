@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+name=$(git config --local --get user.name)
+email=$(git config --local --get user.email)
+if ! printf '%s\n' "$email" | grep -Eq '^[0-9]+\+[[:alnum:]-]+@users\.noreply\.github\.com$'; then
+    echo "Configure a repository-local GitHub noreply email before committing." >&2
+    exit 1
+fi
+
+for kind in AUTHOR COMMITTER; do
+    ident=$(git var "GIT_${kind}_IDENT")
+    case "$ident" in
+        "$name <$email> "*) ;;
+        *) echo "$kind differs from the repository-local identity." >&2; exit 1 ;;
+    esac
+done
+
+git diff --cached --check
