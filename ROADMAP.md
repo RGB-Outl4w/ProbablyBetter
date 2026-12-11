@@ -5,6 +5,7 @@ The milestone order follows integration dependencies. Classification applies per
 ## 0. Repository and native foundation
 
 - [x] Pin the installed game and official docs. Build the bootstrap, manifest, and EN/RU assets. Pass source checks, local compilation, and the offline game scan.
+- [x] Review publication privacy, publish the public source repository, and pass GitHub Actions source validation.
 - [ ] Activate and restart in a disposable environment. Verify both locales and removal. Publish validation evidence in [STATUS.md](STATUS.md).
 
 ## 1. Configuration and run data

@@ -6,9 +6,10 @@ Updated 2026-12-11. Current development version is **0.1.0**.
 |---|---|---|
 | Reference environment | Verified | Windows Steam build 27316719, game 101-Rev5 (1.0.1.5), Unity 2021.3.45f2. See [API notes](docs/API_NOTES.md). |
 | Native bootstrap and EN/RU assets | Implemented | Minimal `IMod` entry, locale loading callback, manifest with empty capabilities and prerequisites. |
-| Compilation | Passed | Release mod and offline verifier compiled with .NET SDK 10.0.400, zero warnings and errors. |
-| Automated validation | Passed locally | Manifest, version, capabilities, locale parity, and four-file staging layout. GitHub Actions can run the source checks without a game install. |
-| Security validation | Passed offline | The installed game's scanner scanned the staged package, with zero detected capabilities or hard flags. Unity activation and the in-game console scan are pending. |
+| Compilation | Passed | Debug and Release compiled with .NET SDK 10.0.400, zero warnings and errors. |
+| Automated validation | Passed | Manifest, version, capabilities, locale parity, four-file staging layout, and one constructible native entry point. Source checks passed in [GitHub Actions](https://github.com/RGB-Outl4w/ProbablyBetter/actions/runs/48857511658). |
+| Security validation | Passed offline | The installed game's scanner checked nine methods in each build, with zero detected capabilities or hard flags. Unity activation and the in-game console scan are pending. |
+| Public source repository | Published | Main is on [GitHub](https://github.com/RGB-Outl4w/ProbablyBetter) with the reviewed nickname and noreply commit identity. |
 | Actual in-game behavior | Pending | Activation, restart, locale output, and disable smoke test require a disposable game environment. |
 | Gameplay, config and persistence | Planned | No gameplay patches, settings, or save writes in the foundation. |
 
